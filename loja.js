@@ -37,21 +37,19 @@
     const id='ouro-'+card.dataset.id;
     hook.innerHTML='<svg viewBox="0 0 '+photo.clientWidth+' '+photo.clientHeight+'" aria-hidden="true"><defs><linearGradient id="'+id+'"><stop stop-color="#956d2c"/><stop offset=".45" stop-color="#ffeab0"/><stop offset=".75" stop-color="#d2aa50"/><stop offset="1" stop-color="#94702e"/></linearGradient></defs><path d="M '+x+' '+bottom+' L '+x+' '+(y+r*1.5)+' C '+x+' '+(y+r)+' '+(x-r)+' '+(y+r*.7)+' '+(x-r)+' '+(y-r*.15)+' C '+(x-r)+' '+(y-r*1.9)+' '+(x+r*1.2)+' '+(y-r*1.9)+' '+(x+r*1.2)+' '+(y-r*.35)+'" fill="none" stroke="url(#'+id+')" stroke-width="'+Math.max(.9,scene.clientWidth*.0011)+'" stroke-linecap="round"/></svg>';
   }
-  let catalogGrid=null, novidadesGrid=null, catalogSize="todos";
+  let catalogGrid=null, catalogSize="todos";
   const hookSvg='<svg viewBox="0 0 48 64" aria-hidden="true"><defs><linearGradient id="metal-gancho" x1="0" x2="1"><stop stop-color="#8c6428"/><stop offset=".45" stop-color="#f9e7a8"/><stop offset=".7" stop-color="#d4ad53"/><stop offset="1" stop-color="#a5782d"/></linearGradient></defs><path d="M24 61V39C24 30 9 31 9 19C9 -1 39 -1 39 19V23" fill="none" stroke="url(#metal-gancho)" stroke-width="2.7" stroke-linecap="round"/></svg>';
   function buildCatalog(){
     if(!catalogGrid)return;
     catalogGrid.replaceChildren();
-    novidadesGrid?.replaceChildren();
-    grid.querySelectorAll('.peca').forEach(source=>{
+    const rank=card=>peca(card.dataset.id)?.novidade&&!card.classList.contains('esgotada')?0:1;
+    [...grid.querySelectorAll('.peca')].sort((a,b)=>rank(a)-rank(b)).forEach(source=>{
       const card=source.cloneNode(true);card.hidden=false;card.classList.remove('tem-recorte','em-destaque','selecionada','pegando');
       card.querySelector('.etiqueta-arara')?.remove();card.querySelector('.gancho-direita')?.remove();
       card.querySelectorAll('img').forEach(img=>{img.removeAttribute('style');if(img.dataset.original)img.src=['BIB-054','BIB-057'].includes(source.dataset.id)?img.dataset.frente:img.dataset.original;});
       card.querySelectorAll('input').forEach(input=>{input.name='catalogo-'+input.name;});
       catalogGrid.append(card);
-      if(peca(source.dataset.id)?.novidade && !card.classList.contains("esgotada") && novidadesGrid){const n=card.cloneNode(true);n.querySelectorAll("input").forEach(i=>i.name="novidades-"+i.name);novidadesGrid.append(n);}
     });
-    if(novidadesGrid) novidadesGrid.parentElement.hidden=!novidadesGrid.children.length;
     applyCatalogFilter();
   }
   const collectionTypes = new Map([
@@ -197,7 +195,6 @@
     scene.after(catalog);
   }
   catalogGrid = catalog.querySelector('.grade-catalogo');
-  const novidades=document.createElement('section');novidades.className='catalogo-completo novidades';novidades.id='novidades';novidades.innerHTML='<div class="titulo-secao"><span class="eyebrow">Acabaram de chegar</span><h2>Novidades</h2></div><div class="grade-catalogo grade-novidades"></div>';novidadesGrid=novidades.querySelector('.grade-novidades');
   const sizeLabel=document.createElement('label');sizeLabel.className='filtro-tamanho-catalogo';sizeLabel.innerHTML='<span>Tamanho</span><select aria-label="Filtrar catálogo por tamanho"><option value="todos">Todos os tamanhos</option>'+['p','m','g','1','2','3','4','4/5','6','6/7','único'].map(t=>'<option value="'+t+'">'+(/^[pmg]$/.test(t)?t.toUpperCase():t==='único'?'Único':t==='1'?'1 ano':t+' anos')+'</option>').join('')+'</select>';catalogGrid.before(sizeLabel);sizeLabel.querySelector('select').addEventListener('change',e=>{catalogSize=e.target.value;applyCatalogFilter();});
   window.bibilicaFiltrarCatalogo=applyCatalogFilter;
   const catalogFilters = catalog.querySelector('.filtros-catalogo');
@@ -214,8 +211,8 @@
     const button = event.target.closest('button[data-tipo]');
     if (button) activateCatalogFilter(button.dataset.tipo);
   });
-  [catalogGrid,novidadesGrid].forEach(list=>list.addEventListener('change',e=>{if(e.target.matches('.seletor-cor')){selecionarCor(e.target.value);return;}if(!e.target.matches('input[type=radio]'))return;const card=e.target.closest('.peca');const source=[...grid.querySelectorAll('.peca')].find(c=>c.dataset.id===card.dataset.id);const input=[...source.querySelectorAll('input[type=radio]')].find(i=>i.value===e.target.value);if(input){input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));card.querySelector('output').textContent=source.querySelector('output').textContent;card.querySelector('.estoque-msg').textContent=source.querySelector('.estoque-msg').textContent;}}));
-  [catalogGrid,novidadesGrid].forEach(list=>list.addEventListener('click',e=>{
+  [catalogGrid].forEach(list=>list.addEventListener('change',e=>{if(e.target.matches('.seletor-cor')){selecionarCor(e.target.value);return;}if(!e.target.matches('input[type=radio]'))return;const card=e.target.closest('.peca');const source=[...grid.querySelectorAll('.peca')].find(c=>c.dataset.id===card.dataset.id);const input=[...source.querySelectorAll('input[type=radio]')].find(i=>i.value===e.target.value);if(input){input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));card.querySelector('output').textContent=source.querySelector('output').textContent;card.querySelector('.estoque-msg').textContent=source.querySelector('.estoque-msg').textContent;}}));
+  [catalogGrid].forEach(list=>list.addEventListener('click',e=>{
     const card=e.target.closest('.peca');if(!card)return;
     const source=[...grid.querySelectorAll('.peca')].find(c=>c.dataset.id===card.dataset.id);const button=e.target.closest('button');
     if(!button){if(e.target.closest('.foto'))openDetail(source);return;}
@@ -232,7 +229,7 @@
   const sceneIntro=scene.parentElement.querySelector(':scope > .titulo-secao');
   if(sceneIntro){sceneIntro.hidden=true;sceneIntro.after(scene);}
   const rackControls=scene.parentElement.querySelector(':scope > .filtros');
-  if(rackControls)scene.after(note,rackControls,novidades,catalog);else scene.after(note,novidades,catalog);
+  if(rackControls)scene.after(note,rackControls,catalog);else scene.after(note,catalog);
   note.hidden=true;
   if(rackControls)rackControls.hidden=true;
   const panorama=document.createElement('div');panorama.className='vitrine-panoramica';
