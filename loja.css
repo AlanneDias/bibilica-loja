@@ -514,3 +514,13 @@ body {overflow-x:clip;}
 
 /* Mais respiro entre as peças: o cabideiro ocupa todo o vão entre as colunas. */
 .cenario-boutique:not(.modo-outras) .arara-estrutura {left:25.2%;width:54.3%;}
+
+/* Etiquetas do catálogo e novidades */
+.grade-catalogo .foto .ref{top:auto;bottom:12px;left:12px;right:auto;z-index:2;}
+.grade-catalogo .foto .favorito{top:12px;left:12px;right:auto;}
+.grade-catalogo .foto .selo{top:12px;right:12px;left:auto;z-index:2;}
+.grade-catalogo .selo-novidade{background:#b86a80;color:#fff;}
+.filtro-tamanho-catalogo{display:flex;align-items:center;gap:10px;margin:0 0 20px;flex-wrap:wrap;}
+.filtro-tamanho-catalogo select{font:inherit;color:var(--marrom);background:var(--papel);border:1px solid #eadbd0;border-radius:6px;padding:8px 12px;max-width:100%;}
+.grade-novidades{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media(max-width:900px){.grade-novidades{grid-template-columns:repeat(2,minmax(0,1fr));}}

@@ -32,7 +32,7 @@
 
   let filtroBotao = null;
   function atualizarFiltro() {
-    const catalogo = document.querySelector('.grade-catalogo');
+    const catalogo = document.querySelector('#catalogo .grade-catalogo');
     const grupo = document.querySelector('.filtros-catalogo');
     if (grupo && !filtroBotao?.isConnected) {
       filtroBotao = document.createElement('button');
@@ -49,7 +49,7 @@
     if (!catalogo) return;
     const ativo = filtroBotao?.getAttribute('aria-pressed') === 'true';
     let visiveis = 0;
-    if (ativo) catalogo.querySelectorAll('.peca').forEach(card => { const h = !favoritos.has(card.dataset.modelo); if (card.hidden !== h) card.hidden = h; if (!h) visiveis++; });
+    if (ativo) { window.bibilicaFiltrarCatalogo?.(); visiveis=[...catalogo.querySelectorAll('.peca')].filter(card=>!card.hidden).length; }
     let vazio = document.querySelector('.favoritos-vazio');
     if (!vazio) {
       vazio = document.createElement('p');
