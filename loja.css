@@ -525,3 +525,5 @@ body {overflow-x:clip;}
 .filtro-tamanho-catalogo select:hover{border-color:var(--marrom);}
 .grade-novidades{grid-template-columns:repeat(4,minmax(0,1fr));}
 @media(max-width:900px){.grade-novidades{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.grade-catalogo .link-produto{display:block;text-align:center;font-size:.78rem;color:var(--marrom);margin-top:9px;text-decoration:underline;text-underline-offset:3px;}

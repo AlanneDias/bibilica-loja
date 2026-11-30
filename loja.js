@@ -48,6 +48,7 @@
       card.querySelector('.etiqueta-arara')?.remove();card.querySelector('.gancho-direita')?.remove();
       card.querySelectorAll('img').forEach(img=>{img.removeAttribute('style');if(img.dataset.original)img.src=['BIB-054','BIB-057'].includes(source.dataset.id)?img.dataset.frente:img.dataset.original;});
       card.querySelectorAll('input').forEach(input=>{input.name='catalogo-'+input.name;});
+      const link=document.createElement('a');link.className='link-produto';link.href=window.bibilicaLinkProduto(card.dataset.id);link.textContent='Ver detalhes e compartilhar';card.querySelector('.info')?.append(link);
       catalogGrid.append(card);
     });
     applyCatalogFilter();
@@ -101,7 +102,7 @@
     detail.querySelector('.detalhe-info').append(info);
     detail.querySelector('.fechar-detalhe').onclick=()=>detail.close();
   }
-  function openDetail(card) {hidePreview();activeCard?.classList.remove('selecionada');activeCard=card;card.classList.add('selecionada');paintDetail(); if(!detail.open) detail.showModal(); }
+  function openDetail(card) {if(!card)return;window.bibilicaEvento?.('view_item',card.dataset.id,{value:peca(card.dataset.id)?.preco});hidePreview();activeCard?.classList.remove('selecionada');activeCard=card;card.classList.add('selecionada');paintDetail(); if(!detail.open) detail.showModal(); }
   detail.addEventListener('close',()=>{previewSuppressedUntil=Date.now()+300;activeCard?.classList.remove('selecionada');activeCard?.querySelector('.etiqueta-arara')?.focus({preventScroll:true});});
   detail.addEventListener('click',e=>{
     if(e.target===detail) { detail.close(); return; }
@@ -215,7 +216,7 @@
   [catalogGrid].forEach(list=>list.addEventListener('click',e=>{
     const card=e.target.closest('.peca');if(!card)return;
     const source=[...grid.querySelectorAll('.peca')].find(c=>c.dataset.id===card.dataset.id);const button=e.target.closest('button');
-    if(!button){if(e.target.closest('.foto'))openDetail(source);return;}
+    if(!button){if(e.target.closest('a'))return;if(e.target.closest('.foto'))openDetail(source);return;}
     if(button.dataset.acao==='foto'){const gallery=card.querySelector('.galeria');const index=(Math.round(gallery.scrollLeft/gallery.clientWidth)+Number(button.dataset.dir)+gallery.children.length)%gallery.children.length;gallery.scrollTo({left:index*gallery.clientWidth,behavior:'smooth'});return;}
     if(!button.dataset.acao)return;
     source.querySelector('[data-acao="'+button.dataset.acao+'"]').click();

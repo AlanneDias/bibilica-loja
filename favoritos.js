@@ -81,6 +81,7 @@
       const id = botao.dataset.favorito;
       favoritos.has(id) ? favoritos.delete(id) : favoritos.add(id);
       salvar();
+      window.bibilicaEvento?.(favoritos.has(id)?'add_to_wishlist':'remove_from_wishlist',id);
       document.querySelectorAll(`[data-favorito="${id}"]`).forEach(b => { pintar(b); if (favoritos.has(id)) { b.classList.remove('pulsar'); void b.offsetWidth; b.classList.add('pulsar'); } });
       atualizarFiltro();
       return;

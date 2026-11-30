@@ -265,7 +265,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 340px) { .btn { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
-<link rel="stylesheet" href="loja.css?v=20261130-filtro-arredondado"><link rel="stylesheet" href="favoritos.css?v=20261116">
+<link rel="stylesheet" href="loja.css?v=20261130-seo"><link rel="stylesheet" href="favoritos.css?v=20261116">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -367,7 +367,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div>
         <img class="logo-b" src="assets/logo-branco.png" alt="Bibilica" width="674" height="181">
         <div class="sub">Boutique infantil</div>
-        <p class="frase">Roupinhas bordadas à mão e roupas tradicionais para bebês e crianças. <a href="?colecao=vestidos#catalogo">Vestidos infantis</a>, <a href="?colecao=conjuntos#catalogo">conjuntos infantis</a>, <a href="?colecao=rompers#catalogo">rompers para bebês</a> e <a href="?colecao=acessorios#catalogo">laços e acessórios</a>. Envio pelos Correios para todo o Brasil, com frete confirmado pelo WhatsApp.</p>
+        <p><a href="/produtos/">Ver todos os produtos e detalhes</a></p><p class="frase">Roupinhas bordadas à mão e roupas tradicionais para bebês e crianças. <a href="?colecao=vestidos#catalogo">Vestidos infantis</a>, <a href="?colecao=conjuntos#catalogo">conjuntos infantis</a>, <a href="?colecao=rompers#catalogo">rompers para bebês</a> e <a href="?colecao=acessorios#catalogo">laços e acessórios</a>. Envio pelos Correios para todo o Brasil, com frete confirmado pelo WhatsApp.</p>
       </div>
       <div>
         <h2>Cuidados com sua peça</h2>
@@ -1287,6 +1287,7 @@ function mostrarCor(card, id) {
   msgEstoque(card);
 }
 const grade = document.getElementById("grade");
+window.bibilicaEvento=function(n,id,extra={}){try{const p=peca(id);if(!p)return;gtag('event',n,{currency:'BRL',items:[{item_id:p.id,item_name:p.nome,price:p.preco,quantity:extra.quantity||1}],...extra});}catch(e){}};window.bibilicaLinkProduto=id=>({"BIB-001":"/produtos/vestido-laco-bib-001/","BIB-002":"/produtos/vestido-laco-de-fita-bib-002/","BIB-003":"/produtos/conjunto-florzinha-azul-bib-003/","BIB-004":"/produtos/conjunto-laranjinha-bib-004/","BIB-005":"/produtos/conjunto-piquenique-bib-005/","BIB-006":"/produtos/vestido-raminho-bib-006/","BIB-007":"/produtos/vestido-jardinzinho-bib-007/","BIB-008":"/produtos/vestido-guirlanda-bib-008/","BIB-009":"/produtos/vestido-abelhinha-bib-009/","BIB-010":"/produtos/vestido-campinho-rosa-bib-010/","BIB-011":"/produtos/conjunto-arco-iris-azul-bib-011/","BIB-012":"/produtos/romper-cogumelinho-bib-012/","BIB-013":"/produtos/romper-joaninha-bib-013/","BIB-014":"/produtos/conjunto-florzinha-rosa-bib-014/","BIB-015":"/produtos/conjunto-lacinho-marinho-bib-015/","BIB-016":"/produtos/conjunto-sorvetinho-bib-016/","BIB-017":"/produtos/conjunto-casquinha-bib-017/","BIB-018":"/produtos/conjunto-moranguinho-bib-018/","BIB-019":"/produtos/conjunto-laranjeira-bib-019/","BIB-020":"/produtos/conjunto-lavanda-bib-020/","BIB-021":"/produtos/romper-morangueiro-bib-021/","BIB-022":"/produtos/romper-patinho-bib-022/","BIB-023":"/produtos/vestido-algodao-doce-bib-023/","BIB-024":"/produtos/vestido-nuvem-bib-024/","BIB-025":"/produtos/vestido-botao-de-rosa-bib-025/","BIB-026":"/produtos/vestido-cerejeira-bib-026/","BIB-027":"/produtos/vestido-campinho-azul-bib-027/","BIB-028":"/produtos/vestido-marujinha-bib-028/","BIB-029":"/produtos/conjunto-arco-iris-rosa-bib-029/","BIB-030":"/produtos/conjunto-margarida-bib-030/","BIB-031":"/produtos/vestido-moranguinho-azul-bib-031/","BIB-032":"/produtos/laco-liz-rosa-claro-bib-032/","BIB-033":"/produtos/laco-liz-lavanda-bib-033/","BIB-034":"/produtos/laco-liz-branco-bib-034/","BIB-035":"/produtos/laco-liz-vermelho-bib-035/","BIB-036":"/produtos/par-laco-liz-branco-bib-036/","BIB-037":"/produtos/par-laco-liz-rosa-claro-bib-037/","BIB-038":"/produtos/par-laco-liz-vermelho-bib-038/","BIB-039":"/produtos/par-laco-liz-lavanda-bib-039/","BIB-040":"/produtos/laco-olivia-bordo-bib-040/","BIB-041":"/produtos/laco-olivia-lavanda-bib-041/","BIB-042":"/produtos/laco-olivia-vermelho-bib-042/","BIB-043":"/produtos/laco-olivia-branco-bib-043/","BIB-044":"/produtos/laco-dulce-branco-bib-044/","BIB-045":"/produtos/laco-dulce-vermelho-bib-045/","BIB-046":"/produtos/laco-dulce-rosa-claro-bib-046/","BIB-047":"/produtos/laco-dulce-bordo-bib-047/","BIB-048":"/produtos/laco-dulce-amarelo-bib-048/","BIB-049":"/produtos/laco-dulce-lavanda-bib-049/","BIB-050":"/produtos/par-laco-sofia-vermelho-bib-050/","BIB-051":"/produtos/par-laco-sofia-branco-bib-051/","BIB-052":"/produtos/par-laco-sofia-rosa-claro-bib-052/","BIB-053":"/produtos/par-laco-sofia-lavanda-bib-053/","BIB-054":"/produtos/vestido-smock-vermelho-bib-054/","BIB-055":"/produtos/romper-smock-vermelho-bib-055/","BIB-056":"/produtos/romper-lavanda-bib-056/","BIB-057":"/produtos/vestido-lavanda-bib-057/","BIB-059":"/produtos/vestido-pao-de-mel-bib-059/","BIB-058":"/produtos/vestido-nuvem-verde-bib-058/","BIB-060":"/produtos/romper-bordado-floral-bib-060/","BIB-061":"/produtos/vestido-guirlanda-verde-bib-061/","BIB-062":"/produtos/vestido-bordado-florzinha-bib-062/","BIB-063":"/produtos/vestido-babado-duplo-verde-bib-063/"})[id]||'/produtos/';
 function montarVitrine() {
 const ordem = PECAS.filter(p => modeloFavorito(p.id) === p.id).map(p => {
   const modelo = modeloPorPeca.get(p.id);
@@ -1438,6 +1439,7 @@ grade.addEventListener("click", e => {
     if (q > resta) q = resta;
     const ex = sacola.find(i => i.id === id && i.tam === tam);
     if (ex) ex.qtd += q; else sacola.push({ id, tam, qtd: q });
+    window.bibilicaEvento("add_to_cart",id,{value:peca(id).preco*q,quantity:q,item_variant:tam});
     salvar(); render();
     aviso.classList.remove("erro");
     aviso.textContent = modeloPorPeca.has(id) ? `Adicionado: ${q}× ${peca(id).nome}.` : `Adicionado: ${q}x tamanho ${tam}.`;
@@ -1557,12 +1559,13 @@ enviar.addEventListener("click", e => {
   if (!sacola.length) { e.preventDefault(); return; }
   if (!validar()) { e.preventDefault(); const f = document.getElementById("faltando"); f.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   atualizarLink();
+  gtag("event","whatsapp_intent",{currency:"BRL",value:totalCartao(),items:sacola.map(i=>({item_id:i.id,item_name:peca(i.id).nome,price:peca(i.id).preco,quantity:i.qtd,item_variant:i.tam}))});
 });
 document.getElementById("f-endereco").addEventListener("input", () => { if (!document.getElementById("faltando").hidden) validar(); });
 document.getElementById("dados").addEventListener("submit", e => e.preventDefault());
 
 const elSacola = document.getElementById("sacola"), fundo = document.getElementById("fundo");
-function abrir() { elSacola.classList.add("aberta"); fundo.classList.add("aberto"); elSacola.setAttribute("aria-hidden", "false"); document.getElementById("fechar-sacola").focus(); }
+function abrir() { if(!elSacola.classList.contains("aberta")&&sacola.length)gtag("event","view_cart",{currency:"BRL",value:totalCartao(),items:sacola.map(i=>({item_id:i.id,item_name:peca(i.id).nome,price:peca(i.id).preco,quantity:i.qtd}))}); elSacola.classList.add("aberta"); fundo.classList.add("aberto"); elSacola.setAttribute("aria-hidden", "false"); document.getElementById("fechar-sacola").focus(); }
 function fechar() { elSacola.classList.remove("aberta"); fundo.classList.remove("aberto"); elSacola.setAttribute("aria-hidden", "true"); }
 document.getElementById("abrir-sacola").addEventListener("click", abrir);
 document.getElementById("fechar-sacola").addEventListener("click", fechar);
@@ -1572,6 +1575,6 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 render();
 </script>
 
-<script src="encaixe-cabides.js?v=20261125-paodemel-lateral-ia"></script><script src="loja.js?v=20261130-catalogo-unico"></script><script src="zoom.js?v=20261115-topomobile"></script><script src="favoritos.js?v=20261130-novidades"></script>
+<script src="encaixe-cabides.js?v=20261125-paodemel-lateral-ia"></script><script src="loja.js?v=20261130-seo"></script><script src="zoom.js?v=20261115-topomobile"></script><script src="favoritos.js?v=20261130-analytics"></script>
 </body>
 </html>
