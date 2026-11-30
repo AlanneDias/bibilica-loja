@@ -521,6 +521,7 @@ body {overflow-x:clip;}
 .grade-catalogo .foto .selo{top:12px;right:12px;left:auto;z-index:2;}
 .grade-catalogo .selo-novidade{background:#b86a80;color:#fff;}
 .filtro-tamanho-catalogo{display:flex;align-items:center;gap:10px;margin:0 0 20px;flex-wrap:wrap;}
-.filtro-tamanho-catalogo select{font:inherit;color:var(--marrom);background:var(--papel);border:1px solid #eadbd0;border-radius:6px;padding:8px 12px;max-width:100%;}
+.filtro-tamanho-catalogo select{font:inherit;font-size:.85rem;color:var(--marrom);background:var(--papel);border:1px solid var(--rosa);border-radius:999px;padding:8px 16px;max-width:100%;cursor:pointer;}
+.filtro-tamanho-catalogo select:hover{border-color:var(--marrom);}
 .grade-novidades{grid-template-columns:repeat(4,minmax(0,1fr));}
 @media(max-width:900px){.grade-novidades{grid-template-columns:repeat(2,minmax(0,1fr));}}
