@@ -1305,7 +1305,7 @@ const ordem = PECAS.filter(p => modeloFavorito(p.id) === p.id).map(p => {
 }).filter(p => !(ESCONDER_ESGOTADAS && esgotada(p))).sort((a, b) => esgotada(a) - esgotada(b));
 grade.innerHTML = ordem.map(p => { const fora = esgotada(p); const modelo = modeloPorPeca.get(p.id); return `
   <article class="peca${fora ? " esgotada" : ""}" data-id="${p.id}"${p.apenasCatalogo ? ' data-apenas-catalogo="true"' : ""} data-modelo="${modeloFavorito(p.id)}" data-tipo="${esc(tipo(p))}" data-faixas="${[...new Set(p.tamanhos.filter(t => estoque(p.id, t) > 0).map(faixa))].join(" ")}">
-    <div class="foto">${galeria(p)}<span class="ref">Ref. ${p.id}</span>${fora || modelo || p.novidade ? `<span class="selo${!fora && p.novidade ? " selo-novidade" : ""}"${fora || p.novidade ? "" : " hidden"}>${fora ? "Esgotado" : p.novidade ? "Novidade" : "Esgotado"}</span>` : ""}</div>
+    <div class="foto">${galeria(p)}<span class="ref">Ref. ${p.id}</span>${fora || modelo ? `<span class="selo"${fora ? "" : " hidden"}>Esgotado</span>` : ""}</div>
     <div class="info">
       <h3>${esc(modelo?.nome || p.nome)}</h3>
       <p class="desc">${esc(p.descricao)}</p>
