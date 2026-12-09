@@ -978,7 +978,8 @@ const ESCONDER_ESGOTADAS = false; // Manter peças esgotadas visíveis, com tama
 // Tamanhos ausentes não são presumidos disponíveis.
 const ESTOQUE_PADRAO = 0;
 // Enquanto estas peças não ganham linhas na planilha, vale o estoque abaixo.
-const PECAS_NOVAS_SEM_PLANILHA = ["BIB-058", "BIB-059"];
+// Tamanhos que a planilha ainda não tem usam o estoque abaixo; quando a planilha ganha a linha, ela vale.
+const PECAS_NOVAS_SEM_PLANILHA = ["BIB-058", "BIB-059", "BIB-064", "BIB-067", "BIB-068", "BIB-069"];
 let ESTOQUE = {
 "BIB-069": {"G":1,"2 anos":1,"3 anos":1,"6/7 anos":1},
 "BIB-068": {"1 ano":2,"2 anos":1,"3 anos":1,"6/7 anos":1},
@@ -1414,7 +1415,7 @@ async function carregarPlanilha() {
     if (Object.keys(novo).length < 20) throw new Error("planilha retornou poucos produtos; mantendo estoque de segurança");
     const zerados = Object.entries(novo).flatMap(([ref, t]) => Object.entries(t).filter(([, q]) => q <= 0).map(([tam]) => `${ref} ${tam}`));
     // Peças novas que ainda não estão na planilha usam o estoque cadastrado no site.
-    PECAS_NOVAS_SEM_PLANILHA.forEach(ref => { if (!novo[ref] && ESTOQUE[ref]) novo[ref] = ESTOQUE[ref]; });
+    PECAS_NOVAS_SEM_PLANILHA.forEach(ref => { if (ESTOQUE[ref]) novo[ref] = { ...ESTOQUE[ref], ...(novo[ref] || {}) }; });
     ESTOQUE = novo; ajustarSacola(); salvar(); montarVitrine(); render();
     diagnostico(`✓ Planilha lida às ${new Date().toLocaleTimeString("pt-BR")} · ${dados.length} linhas · zerados: ${zerados.join(", ") || "nenhum"}`, true);
   } catch (e) {
