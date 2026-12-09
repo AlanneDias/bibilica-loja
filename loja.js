@@ -42,8 +42,7 @@
   function buildCatalog(){
     if(!catalogGrid)return;
     catalogGrid.replaceChildren();
-    const rank=card=>peca(card.dataset.id)?.novidade&&!card.classList.contains('esgotada')?0:1;
-    [...grid.querySelectorAll('.peca')].sort((a,b)=>rank(a)-rank(b)).forEach(source=>{
+    [...grid.querySelectorAll('.peca')].forEach(source=>{
       const card=source.cloneNode(true);card.hidden=false;card.classList.remove('tem-recorte','em-destaque','selecionada','pegando');
       card.querySelector('.etiqueta-arara')?.remove();card.querySelector('.gancho-direita')?.remove();
       card.querySelectorAll('img').forEach(img=>{img.removeAttribute('style');if(img.dataset.original)img.src=['BIB-054','BIB-057'].includes(source.dataset.id)?img.dataset.frente:img.dataset.original;});
