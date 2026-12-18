@@ -976,8 +976,8 @@ const PECAS = [
    - 1 ou 2 = mostra "últimas unidades".
    Se a planilha não carregar, o site usa a lista ESTOQUE abaixo. */
 const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/15rKAmNW9eVoZFP7FPq0yqrk7gFxDkbXJLgwvCbtaqow/gviz/tq?tqx=out:csv&gid=1015473785";
-const ESCONDER_ESGOTADAS = false; // Manter peças esgotadas visíveis, com tamanhos e compra desativados.
-// Estoque conferido em 19/11/2026; usado se a leitura online falhar.
+const ESCONDER_ESGOTADAS = true; // Peças com todos os tamanhos zerados saem da vitrine, do cabideiro e do catálogo.
+// Estoque de reserva, usado se a leitura online falhar (peças esgotadas conferidas com a planilha em 18/12/2026).
 // Tamanhos ausentes não são presumidos disponíveis.
 const ESTOQUE_PADRAO = 0;
 // Enquanto estas peças não ganham linhas na planilha, vale o estoque abaixo.
@@ -1009,12 +1009,12 @@ let ESTOQUE = {
     "2 anos": 1
   },
   "BIB-001": {
-    "1": 1,
+    "1": 0,
     "2": 0,
     "3": 0,
     "G": 0,
-    "4/5": 1,
-    "6/7": 1
+    "4/5": 0,
+    "6/7": 0
   },
   "BIB-002": {
     "1": 1,
@@ -1038,11 +1038,11 @@ let ESTOQUE = {
     "2 anos": 1
   },
   "BIB-006": {
-    "1": 1,
-    "2": 1,
-    "3": 1,
-    "G": 1,
-    "4/5": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "G": 0,
+    "4/5": 0,
     "6/7": 0
   },
   "BIB-007": {
@@ -1117,7 +1117,7 @@ let ESTOQUE = {
     "4/5 anos": 0
   },
   "BIB-021": {
-    "G (9 a 12 meses)": 1
+    "G (9 a 12 meses)": 0
   },
   "BIB-022": {
     "M (6 a 9 meses)": 0
@@ -1126,7 +1126,7 @@ let ESTOQUE = {
     "M (6 a 9 meses)": 1
   },
   "BIB-024": {
-    "2 anos": 1
+    "2 anos": 0
   },
   "BIB-025": {
     "4 anos": 1
@@ -1173,9 +1173,9 @@ let ESTOQUE = {
   "BIB-042": { "Único": 3 },
   "BIB-043": { "Único": 2 },
   "BIB-044": { "Único": 1 },
-  "BIB-045": { "Único": 1 },
+  "BIB-045": { "Único": 0 },
   "BIB-046": { "Único": 1 },
-  "BIB-047": { "Único": 1 },
+  "BIB-047": { "Único": 0 },
   "BIB-048": { "Único": 1 },
   "BIB-049": { "Único": 1 },
   "BIB-050": { "Único": 2 },
@@ -1312,7 +1312,8 @@ function montarVitrine() {
 const ordem = PECAS.filter(p => modeloFavorito(p.id) === p.id).map(p => {
   const modelo = modeloPorPeca.get(p.id);
   if (!modelo) return p;
-  return peca(corEscolhida.get(modelo.nome)) || modelo.variantes.find(({p}) => !esgotada(p))?.p || p;
+  const escolhida = peca(corEscolhida.get(modelo.nome));
+  return (escolhida && !(ESCONDER_ESGOTADAS && esgotada(escolhida)) ? escolhida : null) || modelo.variantes.find(({p}) => !esgotada(p))?.p || p;
 }).filter(p => !(ESCONDER_ESGOTADAS && esgotada(p))).sort((a, b) => esgotada(a) - esgotada(b));
 grade.innerHTML = ordem.map(p => { const fora = esgotada(p); const modelo = modeloPorPeca.get(p.id); return `
   <article class="peca${fora ? " esgotada" : ""}" data-id="${p.id}"${p.apenasCatalogo ? ' data-apenas-catalogo="true"' : ""} data-modelo="${modeloFavorito(p.id)}" data-tipo="${esc(tipo(p))}" data-faixas="${[...new Set(p.tamanhos.filter(t => estoque(p.id, t) > 0).map(faixa))].join(" ")}">
